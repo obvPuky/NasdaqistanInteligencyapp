@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A curated Nasdaq news snapshot and pre-trade event checklist from NasdaqistanIntel.">
+  <meta name="author" content="Lukas Baranovic">
+  <meta name="theme-color" content="#070a0f">
+  <title>News Wire — NasdaqistanIntel</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/auth.js"></script>
+  <script>
+    if (!localStorage.getItem('ni_session')) {
+      location.replace('login.html?redirect=' + encodeURIComponent('news.html'));
+    }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to news wire</a>
+
+<div class="shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="NasdaqistanIntel dashboard">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 24V8l7.2 10.2V8L27 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 8h5v5" stroke="#5de2ff" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="brand-copy"><strong><span>NASDAQISTAN</span>INTEL</strong><small>Trading intelligence suite</small></span>
+      </a>
+      <div class="header-meta">
+        <div class="live-chip mast-clock" id="mastClock"><span class="live-dot" aria-hidden="true"></span><span class="clock-label">Local</span> <b>--:--:--</b></div>
+        <div class="meta-chip auth-badge" id="authBadge"></div>
+      </div>
+    </div>
+    <nav class="tabnav" aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a><a href="news.html" class="active" aria-current="page">News Wire</a><a href="login.html">Login</a><a href="register.html">Register</a><a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="news-title">
+      <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Curated market context</div>
+      <h1 id="news-title">Context first.<br><span>Noise second.</span></h1>
+      <p>This is a dated editorial snapshot, not a live feed. Use it to understand the recent narrative, then verify today’s price and calendar with your own market data before taking risk.</p>
+      <div class="owner-line">News desk maintained by Lukas Baranovic</div>
+    </section>
+
+    <section aria-labelledby="dispatch-title">
+      <div class="section-heading">
+        <div><h2 id="dispatch-title">Market dispatches</h2><p>Hand-synced July 19, 2026. Search the snapshot or isolate up/down sessions.</p></div>
+        <span class="section-index">WIRE // 07.19</span>
+      </div>
+
+      <div class="news-toolbar">
+        <input type="search" id="newsSearch" placeholder="Search headlines and themes…" aria-label="Search dispatches">
+        <select id="newsDirection" aria-label="Filter dispatches by market direction"><option value="all">All direction</option><option value="up">Up sessions</option><option value="down">Down sessions</option></select>
+      </div>
+      <div class="sync-note" id="newsCount" aria-live="polite">Showing 6 dispatches.</div>
+
+      <div class="news-list" id="newsList">
+        <article class="cable" data-direction="down">
+          <div class="meta"><span class="tag-chip down">Nasdaq −1.4%</span><time datetime="2026-07-17">July 17, 2026</time></div>
+          <div><h3 class="headline">Tech sell-off drags the Composite to a weekly loss near 3%</h3><div class="body">Wall Street closed out the week lower as chip names kept sliding; the semiconductor ETF SMH logged its third down-week in four. Pressure built after a Chinese AI lab, Moonshot AI, unveiled a model it says closes the gap with leading U.S. systems, adding to jitters already stirred by fresh U.S. strikes on Iran overnight.</div></div>
+          <a class="src" href="https://www.cnbc.com/2026/07/16/stock-market-today-live-updates.html" target="_blank" rel="noopener noreferrer">CNBC ↗</a>
+        </article>
+
+        <article class="cable" data-direction="down">
+          <div class="meta"><span class="tag-chip down">Nasdaq −1.47%</span><time datetime="2026-07-16">July 16, 2026</time></div>
+          <div><h3 class="headline">Chip stocks slide as TSMC’s spending forecast overshadows a beat</h3><div class="body">Taiwan Semiconductor topped quarterly estimates but lifted its full-year capex guidance sharply, spooking investors worried about margin pressure. The move rippled into Asia, where SK Hynix — barely a week into its Nasdaq listing — tumbled over 11% in Seoul and Samsung fell more than 7%.</div></div>
+          <a class="src" href="https://www.cnbc.com/2026/07/15/stock-market-today-live-updates.html" target="_blank" rel="noopener noreferrer">CNBC ↗</a>
+        </article>
+
+        <article class="cable" data-direction="up">
+          <div class="meta"><span class="tag-chip up">Nasdaq +0.9%</span><time datetime="2026-07-14">July 14, 2026</time></div>
+          <div><h3 class="headline">Cooler June inflation print gives tech a lift</h3><div class="body">Softer-than-expected inflation data revived risk appetite and pulled the Composite back above 26,100. SK Hynix, however, kept unwinding gains from its Nasdaq debut the week before, with one asset manager attributing the drop to profit-taking and cross-listing arbitrage rather than any change in the company’s fundamentals.</div></div>
+          <a class="src" href="https://www.cnbc.com/2026/07/13/stock-market-today-live-updates.html" target="_blank" rel="noopener noreferrer">CNBC ↗</a>
+        </article>
+
+        <article class="cable" data-direction="down">
+          <div class="meta"><span class="tag-chip down">Nasdaq −1.16%</span><time datetime="2026-07-07">July 7, 2026</time></div>
+          <div><h3 class="headline">SpaceX set to join the Nasdaq-100 as AI names keep rotating lower</h3><div class="body">SpaceX’s imminent entry into the Nasdaq-100 was expected to trigger a wave of passive index buying, but it wasn’t enough to offset another leg down in semiconductors — Micron, KLA, Marvell, Broadcom and AMD all fell. The selling spilled into Asia, where South Korea’s Kospi tripped a circuit breaker on its way to a near-5% loss.</div></div>
+          <a class="src" href="https://www.cnbc.com/2026/07/06/stock-market-today-live-updates.html" target="_blank" rel="noopener noreferrer">CNBC ↗</a>
+        </article>
+
+        <article class="cable" data-direction="down">
+          <div class="meta"><span class="tag-chip down">Nasdaq −0.8%</span><time datetime="2026-07-02">July 2, 2026</time></div>
+          <div><h3 class="headline">Tesla slides 7% despite beating delivery estimates</h3><div class="body">A soft June jobs report reshaped expectations for the Fed’s next move, sending the Dow toward a fresh record while tech lagged behind another chip-sector pullback. Tesla shares dropped sharply even after the company cleared delivery forecasts for the quarter — a reminder that sector rotation has been overriding single-stock earnings beats.</div></div>
+          <a class="src" href="https://finance.yahoo.com/markets/live/stock-market-today-thursday-july-2-223136955.html" target="_blank" rel="noopener noreferrer">Yahoo Finance ↗</a>
+        </article>
+
+        <article class="cable" data-direction="up">
+          <div class="meta"><span class="tag-chip up">Debut +42%</span><time datetime="2026-07-01">July 1, 2026</time></div>
+          <div><h3 class="headline">Bending Spoons pops on Nasdaq debut as chip profit-taking weighs on the index</h3><div class="body">The Italian software company behind AOL and Vimeo priced its IPO at $29 and opened at $31, then kept climbing through its first session. The broader Composite still slipped, as traders locked in gains in semiconductor names after a run of more than 80% in the first half of the year.</div></div>
+          <a class="src" href="https://www.cnbc.com/2026/06/30/stock-market-today-live-updates.html" target="_blank" rel="noopener noreferrer">CNBC ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="calendar-title">
+      <div class="section-heading"><div><h2 id="calendar-title">Before the execution window</h2><p>Lukas’s strategy notes are explicit: do not trade important news.</p></div></div>
+      <div class="panel">
+        <div class="panel-body three-col">
+          <div class="playbook-step"><span class="number">01</span><h3>Check the date</h3><p>Verify whether CPI, NFP, FOMC or another major release lands inside the planned session.</p></div>
+          <div class="playbook-step"><span class="number">02</span><h3>Confirm the time</h3><p>Use an exact economic calendar. Typical release times are only a reference and can change.</p></div>
+          <div class="playbook-step"><span class="number">03</span><h3>Stand down</h3><p>If volatility invalidates the plan or the daily guard is active, the correct position size is zero.</p></div>
+        </div>
+        <div class="panel-body" style="padding-top:0"><div class="action-row"><a class="btn" href="https://tradays.com" target="_blank" rel="noopener noreferrer">Open Tradays ↗</a><a class="btn" href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer">Open Forex Factory ↗</a><a class="btn primary" href="index.html#daily-plan">Return to daily plan</a></div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="live-feed-title">
+      <div class="section-heading"><div><h2 id="live-feed-title">About live data</h2><p>This static build intentionally does not expose an API key in browser JavaScript.</p></div></div>
+      <div class="panel"><div class="panel-body"><p class="form-note" style="margin-top:0;padding-top:0;border-top:0">A production news feed should call a licensed provider through a server or serverless proxy. Putting a secret key directly into a GitHub Pages site makes that key public. Until a secure feed exists, every story above remains clearly dated and manually curated.</p></div></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-owner"><strong>NasdaqistanIntel by Lukas Baranovic</strong><span>A local-first trading toolkit. Not investment advice.</span></div>
+    <div class="footer-links"><a href="index.html">Dashboard</a><a href="news.html">News Wire</a><a href="privacy.html">Privacy</a></div>
+  </footer>
+</div>
+
+<script src="assets/common.js"></script>
+<script>
+  niMastClock('mastClock');
+  niAuthBadge('authBadge');
+  const searchInput = document.getElementById('newsSearch');
+  const directionInput = document.getElementById('newsDirection');
+  const dispatches = Array.from(document.querySelectorAll('.cable'));
+  function filterNews() {
+    const query = searchInput.value.trim().toLowerCase();
+    const direction = directionInput.value;
+    let visible = 0;
+    dispatches.forEach((dispatch) => {
+      const matchesQuery = !query || dispatch.textContent.toLowerCase().includes(query);
+      const matchesDirection = direction === 'all' || dispatch.dataset.direction === direction;
+      dispatch.hidden = !(matchesQuery && matchesDirection);
+      if (!dispatch.hidden) visible += 1;
+    });
+    document.getElementById('newsCount').textContent = `Showing ${visible} of ${dispatches.length} dispatches.`;
+  }
+  searchInput.addEventListener('input', filterNews);
+  directionInput.addEventListener('change', filterNews);
+</script>
+</body>
+</html>

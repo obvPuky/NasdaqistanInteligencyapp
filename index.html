@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern local-first Nasdaq trading dashboard with session intelligence, CRT planning, position sizing, journaling, and daily risk controls.">
+  <meta name="author" content="Lukas Baranovic">
+  <meta name="theme-color" content="#070a0f">
+  <title>Trading Dashboard — NasdaqistanIntel</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/auth.js"></script>
+  <script>
+    if (!localStorage.getItem('ni_session')) {
+      location.replace('login.html?redirect=' + encodeURIComponent('index.html'));
+    }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to dashboard</a>
+
+<div class="shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="NasdaqistanIntel dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 24V8l7.2 10.2V8L27 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 8h5v5" stroke="#5de2ff" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong><span>NASDAQISTAN</span>INTEL</strong>
+          <small>Trading intelligence suite</small>
+        </span>
+      </a>
+
+      <div class="header-meta">
+        <div class="live-chip mast-clock" id="mastClock"><span class="live-dot" aria-hidden="true"></span><span class="clock-label">Local</span> <b>--:--:--</b></div>
+        <div class="meta-chip auth-badge" id="authBadge"></div>
+      </div>
+    </div>
+
+    <nav class="tabnav" aria-label="Primary navigation">
+      <a href="index.html" class="active" aria-current="page">Dashboard</a>
+      <a href="news.html">News Wire</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-grid" aria-labelledby="dashboard-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Local-first trading desk</div>
+        <h1 id="dashboard-title">Read the session.<br><span>Define the risk.</span><br>Execute the plan.</h1>
+        <p>A focused Nasdaq workspace for CRT planning, killzone timing, precise position sizing, and honest post-trade review — without fake signals or hidden data feeds.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#daily-plan">Build today’s plan</a>
+          <a class="btn" href="#risk-planner">Size a trade</a>
+        </div>
+        <div class="owner-line">Designed and maintained by Lukas Baranovic</div>
+      </div>
+
+      <aside class="terminal-panel" aria-label="Trading day overview">
+        <div class="terminal-head">
+          <span>NQ // session monitor</span>
+          <span id="overviewStatus" class="status-badge good">Ready</span>
+        </div>
+        <div class="terminal-body">
+          <div>
+            <div class="session-kicker">Active window</div>
+            <div class="session-name" id="heroSession">Scanning…</div>
+            <div class="session-countdown" id="heroCountdown">Calculating next session</div>
+          </div>
+          <div class="overview-grid" id="dayOverview">
+            <div class="overview-card"><span class="label">Trades today</span><strong class="value" id="overviewTrades">0</strong></div>
+            <div class="overview-card"><span class="label">Net P&amp;L</span><strong class="value" id="overviewNet">$0.00</strong></div>
+            <div class="overview-card"><span class="label">Loss buffer</span><strong class="value" id="overviewBuffer">$300.00</strong></div>
+            <div class="overview-card"><span class="label">Checklist</span><strong class="value" id="overviewChecklist">0 / 7</strong></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="sessions" aria-labelledby="sessions-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="sessions-title">Session map</h2>
+          <p>New York market windows converted to your local clock automatically, including daylight-saving changes.</p>
+        </div>
+        <span class="section-index">01 // TIME</span>
+      </div>
+      <div class="panel">
+        <div class="panel-body">
+          <div class="session-strip" id="kzTrack" aria-label="24-hour New York session timeline"></div>
+          <div class="session-hours" id="kzHours" aria-hidden="true"></div>
+          <div class="pill-row" id="kzBadge"></div>
+          <div class="pill-row" style="margin-top: 12px">
+            <span><span class="dot" style="background:#31556f"></span>Asian</span>
+            <span><span class="dot" style="background:#376b70"></span>London</span>
+            <span><span class="dot" style="background:#7fb94c"></span>New York</span>
+            <span><span class="dot" style="background:#4f5d6c"></span>Lunch</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playbook" aria-labelledby="playbook-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="playbook-title">Lukas’s CRT playbook</h2>
+          <p>The strategy notes from the supplied CRT Nasdaq material, cleaned up into a practical on-screen workflow.</p>
+        </div>
+        <span class="section-index">02 // PROCESS</span>
+      </div>
+      <div class="panel">
+        <div class="panel-body">
+          <div class="playbook-grid">
+            <article class="playbook-step">
+              <span class="number">STEP 01</span>
+              <h3>Frame the range</h3>
+              <p>Use the 14:00–15:00 Prague candle on the 1-hour chart. Mark its range and the key level (KL) before the 15:00–17:00 execution window.</p>
+            </article>
+            <article class="playbook-step">
+              <span class="number">STEP 02</span>
+              <h3>Read distribution</h3>
+              <p>Analyze on 60 minutes. Wait for price to interact with the key level and show distribution instead of predicting the turn early.</p>
+            </article>
+            <article class="playbook-step">
+              <span class="number">STEP 03</span>
+              <h3>Refine the entry</h3>
+              <p>Execute on 1 minute. Combine CRT with OB, IFVG, FVG or breaker-block confirmation; a 50% order-block entry can refine a wide zone.</p>
+            </article>
+          </div>
+          <div class="rule-strip">
+            <div class="rule-item"><strong>Execution window</strong><span>15:00–17:00 Prague time</span></div>
+            <div class="rule-item"><strong>Retest discipline</strong><span>Wait for confirmation; a retest is never guaranteed, so do not chase.</span></div>
+            <div class="rule-item"><strong>Large order block</strong><span>Refine lower inside the zone rather than accepting unnecessary risk.</span></div>
+            <div class="rule-item"><strong>News rule</strong><span>Do not trade major releases; verify the day on Tradays or Forex Factory.</span></div>
+          </div>
+          <p class="form-note">Educational workflow adapted from “CRT NASDAQ STRATEGY,” prepared by Lukas Baranovic. It is a planning aid, not a promise of performance or investment advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="daily-plan" aria-labelledby="daily-plan-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="daily-plan-title">Daily plan &amp; key levels</h2>
+          <p>Write the trade before the market writes it for you. The plan is stored only in this browser and resets by local date.</p>
+        </div>
+        <span class="section-index">03 // PLAN</span>
+      </div>
+      <div class="panel">
+        <div class="panel-body two-col">
+          <form id="planForm" autocomplete="off">
+            <div class="form-grid">
+              <div class="field">
+                <label for="planBias">Session bias</label>
+                <select id="planBias"><option>Neutral</option><option>Bullish</option><option>Bearish</option></select>
+              </div>
+              <div class="field">
+                <label for="planInstrument">Instrument</label>
+                <select id="planInstrument"><option>NQ</option><option>MNQ</option><option>QQQ</option><option>Custom</option></select>
+              </div>
+              <div class="field">
+                <label for="planLastPrice">Reference price</label>
+                <input type="number" id="planLastPrice" inputmode="decimal" step="0.25" placeholder="e.g. 18524.25">
+              </div>
+              <div class="field">
+                <label for="planPdh">Prior-day high</label>
+                <input type="number" id="planPdh" inputmode="decimal" step="0.25">
+              </div>
+              <div class="field">
+                <label for="planPdl">Prior-day low</label>
+                <input type="number" id="planPdl" inputmode="decimal" step="0.25">
+              </div>
+              <div class="field">
+                <label for="planKeyLevel">CRT key level</label>
+                <input type="number" id="planKeyLevel" inputmode="decimal" step="0.25">
+              </div>
+              <div class="field">
+                <label for="planOnh">Overnight high</label>
+                <input type="number" id="planOnh" inputmode="decimal" step="0.25">
+              </div>
+              <div class="field">
+                <label for="planOnl">Overnight low</label>
+                <input type="number" id="planOnl" inputmode="decimal" step="0.25">
+              </div>
+              <div class="field">
+                <label for="planInvalidation">Invalidation</label>
+                <input type="number" id="planInvalidation" inputmode="decimal" step="0.25">
+              </div>
+              <div class="field wide">
+                <label for="planTarget">Primary target / liquidity draw</label>
+                <input type="text" id="planTarget" maxlength="120" placeholder="What does price have a reason to reach?">
+              </div>
+              <div class="field wide">
+                <label for="planNotes">Thesis and no-trade condition</label>
+                <textarea id="planNotes" maxlength="800" placeholder="If/then scenario, confirmation required, and the condition that cancels the idea…"></textarea>
+              </div>
+            </div>
+            <div class="action-row" style="margin-top: 16px">
+              <button type="submit" class="primary" id="btnSavePlan">Save today’s plan</button>
+              <button type="button" id="btnCopyPlan">Copy previous day</button>
+              <button type="button" class="ghost" id="btnClearPlan">Clear</button>
+            </div>
+            <div class="success-line" id="planSavedState" role="status" aria-live="polite"></div>
+          </form>
+
+          <aside class="plan-summary" aria-labelledby="plan-summary-title">
+            <span class="session-kicker" id="planDate">Today’s plan</span>
+            <h3 id="plan-summary-title">Pre-market map</h3>
+            <span class="plan-bias" id="planBiasDisplay">Neutral bias</span>
+            <ul class="level-list" id="planLevelList">
+              <li class="level-row"><span>Add key levels to build the map.</span></li>
+            </ul>
+            <div class="form-note" id="planThesis">Your thesis and invalidation will appear here.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="risk-planner" aria-labelledby="risk-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="risk-title">Risk &amp; position planner</h2>
+          <p>Size from the stop first, include friction, and optionally cap the trade at today’s remaining loss buffer.</p>
+        </div>
+        <span class="section-index">04 // RISK</span>
+      </div>
+      <div class="panel">
+        <div class="panel-body">
+          <div class="form-grid four">
+            <div class="field">
+              <label for="instrument">Instrument</label>
+              <select id="instrument">
+                <option value="20">NQ — E-mini ($20/point)</option>
+                <option value="2">MNQ — Micro ($2/point)</option>
+                <option value="1">QQQ — shares ($1/point)</option>
+                <option value="custom">Custom value</option>
+              </select>
+            </div>
+            <div class="field" id="customPtWrap" hidden>
+              <label for="customPt">Custom $ / point</label>
+              <input type="number" id="customPt" value="1" min="0" step="0.01" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="tradeDirection">Direction</label>
+              <select id="tradeDirection"><option>Long</option><option>Short</option></select>
+            </div>
+            <div class="field">
+              <label for="accountSize">Account size ($)</label>
+              <input type="number" id="accountSize" value="10000" min="0" step="100" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="riskPct">Risk per trade (%)</label>
+              <input type="number" id="riskPct" value="1" min="0" max="100" step="0.1" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="entryPx">Entry price</label>
+              <input type="number" id="entryPx" value="18500" step="0.25" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="stopPx">Stop price</label>
+              <input type="number" id="stopPx" value="18475" step="0.25" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="targetPx">Target price</label>
+              <input type="number" id="targetPx" value="18560" step="0.25" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="feesPerUnit">Round-trip fees / unit ($)</label>
+              <input type="number" id="feesPerUnit" value="4.5" min="0" step="0.01" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="slippagePts">Slippage allowance (points)</label>
+              <input type="number" id="slippagePts" value="0.5" min="0" step="0.25" inputmode="decimal">
+            </div>
+            <div class="field wide">
+              <label class="check-label" for="capByDailyBuffer"><input type="checkbox" id="capByDailyBuffer" checked> Cap position size by today’s remaining loss buffer</label>
+            </div>
+          </div>
+          <div class="stat-grid" id="calcOut" style="margin-top: 18px" aria-live="polite"></div>
+          <div class="form-note" id="calcMessage"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="market-structure" aria-labelledby="chart-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="chart-title">Market structure reader</h2>
+          <p>Paste OHLC candles to visualize fair value gaps and simplified order-block candidates. Treat the output as a review aid, not a signal.</p>
+        </div>
+        <span class="section-index">05 // STRUCTURE</span>
+      </div>
+      <div class="panel">
+        <div class="panel-body">
+          <div class="toolbar">
+            <button type="button" class="primary" id="btnSample">Load sample</button>
+            <button type="button" id="btnPlot">Parse &amp; plot</button>
+            <button type="button" class="ghost" id="btnClearChart">Clear</button>
+            <label class="check-label" for="toggleFvg"><input type="checkbox" id="toggleFvg" checked> Fair value gaps</label>
+            <label class="check-label" for="toggleOb"><input type="checkbox" id="toggleOb" checked> Order blocks</label>
+          </div>
+          <div class="field" style="margin-top: 14px">
+            <label for="candleInput">Candles — date, open, high, low, close</label>
+            <textarea id="candleInput" spellcheck="false" placeholder="2026-07-19 15:00,18500,18516,18494,18510"></textarea>
+          </div>
+          <div class="chart-wrap"><canvas id="chartCanvas" role="img" aria-label="Candlestick chart with detected fair value gaps and order blocks">Your browser does not support the chart canvas.</canvas></div>
+          <div class="chart-stats" id="chartStats" aria-live="polite">No data plotted yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journal" aria-labelledby="journal-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="journal-title">Trade journal</h2>
+          <p>Capture the setup, outcome and whether you followed the plan. Analytics update instantly and the journal can be exported to CSV.</p>
+        </div>
+        <span class="section-index">06 // REVIEW</span>
+      </div>
+      <div class="panel">
+        <div class="panel-body">
+          <form id="journalForm">
+            <div class="form-grid four">
+              <div class="field"><label for="jDate">Trade date</label><input type="date" id="jDate" required></div>
+              <div class="field"><label for="jSetup">Setup</label><select id="jSetup"><option>CRT + key level</option><option>FVG fill</option><option>Order block</option><option>Liquidity sweep</option><option>Breaker block</option><option>Other</option></select></div>
+              <div class="field"><label for="jDir">Direction</label><select id="jDir"><option>Long</option><option>Short</option></select></div>
+              <div class="field"><label for="jResult">Result</label><select id="jResult"><option>Win</option><option>Loss</option><option>Breakeven</option></select></div>
+              <div class="field"><label for="jR">R multiple</label><input type="number" id="jR" step="0.1" inputmode="decimal" placeholder="e.g. 1.8"></div>
+              <div class="field"><label for="jFollowed">Followed the plan?</label><select id="jFollowed"><option value="yes">Yes</option><option value="no">No</option></select></div>
+              <div class="field wide"><label for="jNotes">Review notes</label><input type="text" id="jNotes" maxlength="280" placeholder="What was repeatable? What needs to change?"></div>
+            </div>
+            <div class="action-row" style="margin-top: 16px">
+              <button class="primary" type="submit" id="btnAddTrade">Add journal entry</button>
+              <button type="button" id="btnExportTrades">Export CSV</button>
+            </div>
+          </form>
+
+          <div class="form-note" id="journalScope"></div>
+          <div class="stat-grid" id="jStats" style="margin-top: 16px" aria-live="polite"></div>
+
+          <div class="journal-filters" aria-label="Journal filters">
+            <select id="jFilterResult" aria-label="Filter by result"><option value="all">All results</option><option>Win</option><option>Loss</option><option>Breakeven</option></select>
+            <select id="jFilterSetup" aria-label="Filter by setup"><option value="all">All setups</option><option>CRT + key level</option><option>FVG fill</option><option>Order block</option><option>Liquidity sweep</option><option>Breaker block</option><option>Other</option></select>
+            <input type="search" id="jFilterSearch" placeholder="Search notes…" aria-label="Search journal notes">
+            <button type="button" class="ghost" id="btnResetFilters">Reset</button>
+          </div>
+
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Trade journal table">
+            <table>
+              <caption>Saved trades — stored locally in this browser</caption>
+              <thead><tr><th scope="col">Date</th><th scope="col">Setup</th><th scope="col">Side</th><th scope="col">Result</th><th scope="col">R</th><th scope="col">Plan</th><th scope="col">Notes</th><th scope="col">Action</th></tr></thead>
+              <tbody id="jBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section id="risk-guard" aria-labelledby="risk-guard-title">
+        <div class="section-heading">
+          <div><h2 id="risk-guard-title">Daily risk guard</h2><p>Set the point where trading stops for the day.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-body">
+            <div class="risk-banner" id="rgBanner" role="alert"></div>
+            <div class="form-grid two">
+              <div class="field"><label for="rgMaxLoss">Max daily loss ($)</label><input type="number" id="rgMaxLoss" min="0" step="10" inputmode="decimal"></div>
+              <div class="field"><label for="rgMaxTrades">Max trades / day</label><input type="number" id="rgMaxTrades" min="1" step="1" inputmode="numeric"></div>
+              <div class="field wide">
+                <label for="rgAmount">Log result ($; negative for a loss)</label>
+                <div class="action-row"><input type="number" id="rgAmount" step="0.01" inputmode="decimal"><button type="button" id="btnRgAdd">Add</button></div>
+              </div>
+            </div>
+            <div class="grid-fit" id="rgStats" style="margin-top: 14px" aria-live="polite"></div>
+            <div class="result-chips" id="rgList" style="margin-top: 14px"></div>
+            <p class="form-note">Each local calendar day has its own tally. The stop banner is a discipline reminder, not a platform lockout.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="checklist" aria-labelledby="checklist-title">
+        <div class="section-heading">
+          <div><h2 id="checklist-title">Pre-market checklist</h2><p>Seven checks before risk goes live.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-body">
+            <div class="checklist-list" id="checklistWrap"></div>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="checklistFill"></div></div>
+            <div class="form-note" id="checklistProgress" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="news-times" aria-labelledby="news-times-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="news-times-title">Recurring high-impact windows</h2>
+          <p>Typical US release times shown in your local timezone. Always confirm the exact calendar before trading.</p>
+        </div>
+        <span class="section-index">07 // EVENTS</span>
+      </div>
+      <div class="panel">
+        <div class="panel-body">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Recurring high-impact event times">
+            <table>
+              <caption>Reference schedule — dates vary and this is not a live economic calendar</caption>
+              <thead><tr><th scope="col">Release</th><th scope="col">Typical cadence</th><th scope="col">New York</th><th scope="col">Your local time</th></tr></thead>
+              <tbody id="newsRefWrap"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-owner"><strong>NasdaqistanIntel by Lukas Baranovic</strong><span>A local-first trading toolkit. Not investment advice.</span></div>
+    <div class="footer-links"><a href="index.html">Dashboard</a><a href="news.html">News Wire</a><a href="privacy.html">Privacy</a></div>
+  </footer>
+</div>
+
+<script src="assets/common.js"></script>
+<script src="assets/dashboard.js"></script>
+<script>
+  niMastClock('mastClock');
+  niAuthBadge('authBadge');
+  niBuildSessionStrip('kzTrack', 'kzHours', 'kzBadge');
+  niInitOverview();
+  niInitDailyPlan();
+  niInitChart();
+  niInitCalc();
+  niInitJournal();
+  niInitRiskGuard();
+  niInitChecklist();
+  niInitNewsRef();
+</script>
+</body>
+</html>

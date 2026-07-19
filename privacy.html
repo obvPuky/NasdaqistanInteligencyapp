@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plain-language privacy information for the local-first NasdaqistanIntel trading dashboard.">
+  <meta name="author" content="Lukas Baranovic">
+  <meta name="theme-color" content="#070a0f">
+  <title>Privacy — NasdaqistanIntel</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to privacy brief</a>
+
+<div class="shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="NasdaqistanIntel dashboard">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 24V8l7.2 10.2V8L27 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 8h5v5" stroke="#5de2ff" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="brand-copy"><strong><span>NASDAQISTAN</span>INTEL</strong><small>Trading intelligence suite</small></span>
+      </a>
+      <div class="header-meta"><div class="live-chip mast-clock" id="mastClock"><span class="live-dot" aria-hidden="true"></span><span class="clock-label">Local</span> <b>--:--:--</b></div></div>
+    </div>
+    <nav class="tabnav" aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a><a href="news.html">News Wire</a><a href="login.html">Login</a><a href="register.html">Register</a><a href="privacy.html" class="active" aria-current="page">Privacy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="privacy-title">
+      <div class="eyebrow">Plain-language privacy brief</div>
+      <h1 id="privacy-title">Your trading data<br><span>stays local.</span></h1>
+      <p>The current static build has no backend, analytics service, payment flow, or remote account database. The sections below explain exactly what is saved in your browser.</p>
+      <div class="owner-line">Site owner: Lukas Baranovic</div>
+    </section>
+
+    <div class="doc-layout">
+      <nav class="doc-nav" aria-label="Privacy sections">
+        <a href="#scope">Current scope</a>
+        <a href="#access">Demo access</a>
+        <a href="#trading-data">Trading data</a>
+        <a href="#tracking">Tracking</a>
+        <a href="#links">External links</a>
+        <a href="#control">Your control</a>
+        <a href="#changes">Future changes</a>
+        <a href="#contact">Owner &amp; contact</a>
+      </nav>
+
+      <article class="panel doc">
+        <div class="updated">Last updated July 19, 2026</div>
+        <div class="callout"><strong>Important:</strong> this brief describes the static demo as supplied. It is not a substitute for legal review if the site later adds hosting logs, analytics, real authentication, payments, advertising, or a backend.</div>
+
+        <h2 id="scope">What this site does today</h2>
+        <p>NasdaqistanIntel is a personal trading toolkit designed and maintained by Lukas Baranovic. The current files run entirely in the browser. There is no application server receiving journal entries, daily plans, risk results, or passphrases.</p>
+
+        <h2 id="access">Demo access data</h2>
+        <p>Registration stores a codename and a lightly obscured passphrase in browser localStorage. Login stores the active codename as a local session value. This is convenience gating, not secure authentication: anyone with access to the browser profile or developer tools may be able to inspect or change those values.</p>
+        <p>Do not use a real or reused password. A production account system would require server-side authentication, secure password hashing, session protection, and a materially different privacy notice.</p>
+
+        <h2 id="trading-data">Plans, journal, checklist, and risk guard</h2>
+        <p>The daily plan, key levels, journal entries, checklist state, and daily risk results are saved to localStorage and associated with the active codename. They remain on that browser and device unless the user exports the journal, clears site data, or removes individual entries through the interface.</p>
+        <p>The market-structure reader processes pasted candle data in memory. It does not upload those candles. Reloading the page clears the chart input unless the browser itself restores form state.</p>
+
+        <h2 id="tracking">Cookies, analytics, and fonts</h2>
+        <p>This build does not include analytics, advertising trackers, third-party cookies, or remotely hosted web fonts. It uses system fonts and static local files. The browser may still create ordinary localStorage entries for the features described above.</p>
+
+        <h2 id="links">News sources and external calendars</h2>
+        <p>The News Wire contains links to third-party publishers and economic calendars. Opening one of those links leaves NasdaqistanIntel; the destination’s privacy policy, cookies, analytics, and terms then apply. The current site does not control those services.</p>
+
+        <h2 id="control">How to remove local data</h2>
+        <p>Individual trades and daily risk results can be removed from the dashboard. To remove all NasdaqistanIntel data, clear the site’s storage in browser settings. Because there is no remote database in this build, there is no server-side profile to delete.</p>
+
+        <h2 id="changes">If the architecture changes</h2>
+        <p>Adding a real backend, live data provider, hosting analytics, contact form, payment service, or cloud sync changes what data is processed and where it goes. This brief must be updated before those features are presented as covered.</p>
+
+        <h2 id="contact">Owner and contact</h2>
+        <p>Site owner: <strong>Lukas Baranovic</strong>. No public contact channel was supplied in the project files. Add a real contact method before public launch if applicable law or the final service requires one.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-owner"><strong>NasdaqistanIntel by Lukas Baranovic</strong><span>A local-first trading toolkit. Not investment advice.</span></div>
+    <div class="footer-links"><a href="index.html">Dashboard</a><a href="news.html">News Wire</a><a href="privacy.html">Privacy</a></div>
+  </footer>
+</div>
+
+<script src="assets/common.js"></script>
+<script>niMastClock('mastClock');</script>
+</body>
+</html>

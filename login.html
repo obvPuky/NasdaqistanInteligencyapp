@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Log in to the local-first NasdaqistanIntel trading dashboard.">
+  <meta name="author" content="Lukas Baranovic">
+  <meta name="theme-color" content="#070a0f">
+  <title>Login — NasdaqistanIntel</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to login form</a>
+
+<div class="shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="NasdaqistanIntel dashboard">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 24V8l7.2 10.2V8L27 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 8h5v5" stroke="#5de2ff" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="brand-copy"><strong><span>NASDAQISTAN</span>INTEL</strong><small>Trading intelligence suite</small></span>
+      </a>
+      <div class="header-meta"><div class="live-chip mast-clock" id="mastClock"><span class="live-dot" aria-hidden="true"></span><span class="clock-label">Local</span> <b>--:--:--</b></div></div>
+    </div>
+    <nav class="tabnav" aria-label="Primary navigation">
+      <a href="index.html">Dashboard</a><a href="news.html">News Wire</a><a href="login.html" class="active" aria-current="page">Login</a><a href="register.html">Register</a><a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="auth-layout">
+      <section class="auth-copy" aria-labelledby="login-hero-title">
+        <div class="eyebrow">Private to this browser</div>
+        <h1 id="login-hero-title">Your plan.<br>Your process.<br><span>Your edge.</span></h1>
+        <p>Open the same local journal, daily plan, checklist, and risk guard you used last session.</p>
+        <div class="owner-line">NasdaqistanIntel by Lukas Baranovic</div>
+      </section>
+
+      <section class="auth-card" aria-labelledby="login-title">
+        <h2 id="login-title">Welcome back</h2>
+        <p>Enter the demo codename stored in this browser.</p>
+        <form id="loginForm" novalidate>
+          <div class="field"><label for="lUser">Codename</label><input type="text" id="lUser" autocomplete="username" maxlength="32" aria-describedby="lError" required autofocus></div>
+          <div class="field"><label for="lPass">Passphrase</label><input type="password" id="lPass" autocomplete="current-password" maxlength="128" aria-describedby="lError" required></div>
+          <label class="check-label" for="showLoginPassword"><input type="checkbox" id="showLoginPassword"> Show passphrase</label>
+          <div class="error-line" id="lError" role="alert" aria-live="polite"></div>
+          <button type="submit" class="primary" id="loginSubmit">Open dashboard</button>
+        </form>
+        <p class="form-note">No local account yet? <a id="registerContextLink" href="register.html">Create a codename</a>.</p>
+        <div class="security-note"><strong>Demo access only.</strong> This static site has no server. The codename and lightly obscured passphrase stay in localStorage on this device. Never reuse a real password.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-owner"><strong>NasdaqistanIntel by Lukas Baranovic</strong><span>A local-first trading toolkit. Not investment advice.</span></div>
+    <div class="footer-links"><a href="index.html">Dashboard</a><a href="register.html">Register</a><a href="privacy.html">Privacy</a></div>
+  </footer>
+</div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/common.js"></script>
+<script>
+  niMastClock('mastClock');
+  const params = new URLSearchParams(location.search);
+  const redirect = niSafeRedirect(params.get('redirect'), 'index.html');
+  document.getElementById('registerContextLink').href = `register.html?redirect=${encodeURIComponent(redirect)}`;
+  document.getElementById('showLoginPassword').addEventListener('change', (event) => {
+    document.getElementById('lPass').type = event.target.checked ? 'text' : 'password';
+  });
+  const loginUser = document.getElementById('lUser');
+  const loginPass = document.getElementById('lPass');
+  const loginError = document.getElementById('lError');
+  const loginFileMode = location.protocol === 'file:';
+  if (loginFileMode) {
+    loginError.textContent = 'Open this folder through a local web server (for example: python -m http.server 8080), then visit http://localhost:8080/login.html.';
+    document.getElementById('loginSubmit').disabled = true;
+  }
+  [loginUser, loginPass].forEach((field) => field.addEventListener('input', () => {
+    field.removeAttribute('aria-invalid');
+    if (!loginFileMode) loginError.textContent = '';
+  }));
+  document.getElementById('loginForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (loginFileMode) return;
+    const result = niLogin(loginUser.value, loginPass.value);
+    if (result.ok) location.replace(redirect);
+    else {
+      loginError.textContent = result.msg;
+      const invalid = !loginUser.value.trim() ? loginUser : !loginPass.value ? loginPass : loginUser;
+      invalid.setAttribute('aria-invalid', 'true');
+      invalid.focus();
+    }
+  });
+</script>
+</body>
+</html>
